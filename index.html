@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Hubeps Agency - Service Contract</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out;
+            border: 2px solid #ddd;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 2px,
+                rgba(255,255,255,0.05) 2px,
+                rgba(255,255,255,0.05) 4px
+            );
+            animation: movePattern 20s linear infinite;
+        }
+        
+        @keyframes movePattern {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .company-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .location {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 10px;
+        }
+        
+        .contract-title {
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border-bottom: 4px solid #2c3e50;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .client-input-section {
+            background: #f8f9fa;
+            border: 2px dashed #666;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .client-input-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .input-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .client-name-input, .client-email-input, .client-phone-input, .representative-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .client-name-input:focus, .client-email-input:focus, .client-phone-input:focus, .representative-input:focus {
+            outline: none;
+            border-color: #666;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+            transform: scale(1.02);
+        }
+        
+        .services-section {
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .services-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .service-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+        
+        .service-option:hover {
+            background: #e9ecef;
+        }
+        
+        .service-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .other-service-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            margin-left: 10px;
+        }
+        
+        .contract-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #fafbfc;
+            border-radius: 12px;
+            border-left: 5px solid #666;
+            transition: all 0.3s ease;
+        }
+        
+        .contract-section:hover {
+            background: #f1f3f4;
+            transform: translateX(5px);
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-number {
+            background: #666;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .section-content {
+            color: #34495e;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        
+        .highlight {
+            background: #333;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        .client-placeholder {
+            background: #666;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-info {
+            background: #e8f4fd;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .price-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .price-input {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        
+        .signature-section {
+            background: #f0f0f0;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 40px;
+            border: 2px solid #999;
+        }
+        
+        .signature-title {
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        
+        .signature-boxes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .signature-box {
+            text-align: center;
+        }
+        
+        .signature-input {
+            width: 100%;
+            height: 80px;
+            border: 2px solid #95a5a6;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 1.2rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            background: white;
+            transition: all 0.3s ease;
+            resize: none;
+        }
+        
+        .signature-input:focus {
+            outline: none;
+            border-color: #333;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+        }
+        
+        .signature-label {
+            margin-top: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+        
+        .download-section {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+        }
+        
+        .download-btn {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .download-btn:hover {
+            background: #555;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .signature-boxes {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .company-name {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 25px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .status-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .status-indicator.show {
+            opacity: 1;
+        }
+        
+        .client-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="status-indicator" id="statusIndicator"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1 class="company-name">AGENCY CREATIVE HUBEPS</h1>
+            <div class="location">
+                📍 City / Country: Panama
+            </div>
+        </div>
+        
+        <div class="contract-title">
+            📄 SERVICE CONTRACT
+        </div>
+        
+        <div class="content">
+            <div class="client-input-section">
+                <label class="input-label">👤 Client Information</label>
+                <div class="client-info-grid">
+                    <input 
+                        type="text" 
+                        id="clientName" 
+                        class="client-name-input" 
+                        placeholder="Client or company name"
+                        onchange="updateClientInfo()"
+                    >
+                    <input 
+                        type="text" 
+                        id="representative" 
+                        class="representative-input" 
+                        placeholder="Representative name"
+                        onchange="updateClientInfo()"
+                    >
+                    <input 
+                        type="email" 
+                        id="clientEmail" 
+                        class="client-email-input" 
+                        placeholder="email@client.com"
+                        onchange="updateClientInfo()"
+                    >
+                    <input 
+                        type="tel" 
+                        id="clientPhone" 
+                        class="client-phone-input" 
+                        placeholder="Phone number"
+                        onchange="updateClientInfo()"
+                    >
+                </div>
+            </div>
+            
+            <div class="services-section">
+                <h3 class="services-title">🎯 SELECT REQUIRED SERVICES</h3>
+                <div class="services-grid">
+                    <label class="service-option">
+                        <input type="checkbox" class="service-checkbox" value="graphic-design">
+                        <span>🎨 Graphic design and branding</span>
+                    </label>
+                    <label class="service-option">
+                        <input type="checkbox" class="service-checkbox" value="audiovisual">
+                        <span>🎬 Audiovisual production and video editing</span>
+                    </label>
+                    <label class="service-option">
+                        <input type="checkbox" class="service-checkbox" value="photography">
+                        <span>📸 Professional photography</span>
+                    </label>
+                    <label class="service-option">
+                        <input type="checkbox" class="service-checkbox" value="marketing">
+                        <span>📱 Digital marketing and social media</span>
+                    </label>
+                    <label class="service-option">
+                        <input type="checkbox" class="service-checkbox" value="artificial-intelligence">
+                        <span>🤖 Artificial intelligence services</span>
+                    </label>
+                    <label class="service-option">
+                        <input type="checkbox" class="service-checkbox" value="web-development">
+                        <span>🖥️ Web development / UI-UX</span>
+                    </label>
+                    <label class="service-option">
+                        <input type="checkbox" class="service-checkbox" value="cybersecurity">
+                        <span>🔒 Cybersecurity / IT services</span>
+                    </label>
+                    <label class="service-option">
+                        <input type="checkbox" class="service-checkbox" value="other" onchange="toggleOtherInput()">
+                        <span>📋 Other:</span>
+                        <input type="text" id="otherService" class="other-service-input" placeholder="Specify..." disabled>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">1</span>
+                    CONTRACT OBJECT
+                </h2>
+                <div class="section-content">
+                    The purpose of this contract is the provision of the services selected above by Agency Creative Hubeps for 
+                    <span class="client-placeholder" id="clientName1">[Client Name]</span>.
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">2</span>
+                    CONTRACT PARTIES
+                </h2>
+                <div class="section-content">
+                    <strong>Service Provider:</strong> Agency Creative Hubeps<br>
+                    <div class="contact-info">
+                        📧 Email: agenciacreativehubeps@protonmail.com<br>
+                        📱 WhatsApp: +507 6204 6911
+                    </div>
+                    <strong>Client:</strong><br>
+                    • Name: <span class="client-placeholder" id="clientName2">[Client Name]</span><br>
+                    • Representative: <span class="client-placeholder" id="representative1">[Representative]</span><br>
+                    • Email: <span class="client-placeholder" id="clientEmail1">[Client Email]</span><br>
+                    • Phone: <span class="client-placeholder" id="clientPhone1">[Phone]</span>
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">3</span>
+                    DELIVERY TIME
+                </h2>
+                <div class="section-content">
+                    Agency Creative Hubeps commits to deliver the requested services within an estimated timeframe of 
+                    <span class="highlight">2 to 3 business days</span>, counted from the confirmation of the down payment and receipt of all necessary information from the client.<br><br>
+                    In case of requiring an <span class="highlight">urgent delivery</span>, an additional charge may apply, which must be previously agreed upon between both parties.
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">4</span>
+                    PRICE AND PAYMENT METHOD
+                </h2>
+                <div class="section-content">
+                    <div class="price-inputs">
+                        <input type="number" id="totalAmount" class="price-input" placeholder="Total amount USD" onchange="calculatePayments()">
+                        <input type="text" id="downPayment" class="price-input" placeholder="Down payment (50%)" readonly>
+                        <input type="text" id="finalPayment" class="price-input" placeholder="Remaining balance (50%)" readonly>
+                    </div>
+                    • <span class="highlight">50% down payment</span> upon contract signing<br>
+                    • <span class="highlight">Remaining balance</span> upon project completion<br>
+                    • Payment methods: Bank Transfer / Yappy / PayPal / Skrill / Punto Pago / Cryptocurrency / Zinlii
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">5</span>
+                    PARTY RESPONSIBILITIES
+                </h2>
+                <div class="section-content">
+                    <strong>Agency Creative Hubeps commits to:</strong><br>
+                    • Execute the service with professionalism and quality<br>
+                    • Deliver final files in agreed formats<br>
+                    • Maintain confidentiality of client information<br><br>
+                    
+                    <strong><span class="client-placeholder" id="clientName3">[Client]</span> commits to:</strong><br>
+                    • Provide all necessary information for project execution<br>
+                    • Make payments within agreed timeframes<br>
+                    • Respect review and delivery times
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">6</span>
+                    INTELLECTUAL PROPERTY
+                </h2>
+                <div class="section-content">
+                    • The <span class="highlight">usage rights of the final material</span> will be transferred to the client once full payment is completed<br>
+                    • Agency Creative Hubeps reserves the right to use the project as part of its portfolio, unless otherwise agreed in writing
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">7</span>
+                    CONFIDENTIALITY
+                </h2>
+                <div class="section-content">
+                    Both parties agree not to disclose <span class="highlight">confidential information</span> related to the project without consent from the other party.
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">8</span>
+                    CONTRACT TERMINATION
+                </h2>
+                <div class="section-content">
+                    • <span class="client-placeholder" id="clientName4">[Client]</span> may cancel the project, but <span class="highlight">the down payment will not be refunded</span><br>
+                    • If Agency Creative Hubeps fails to meet deadlines without justified cause, the client may request compensation or cancellation with partial refund
+                </div>
+            </div>
+            
+            <div class="contract-section">
+                <h2 class="section-title">
+                    <span class="section-number">9</span>
+                    JURISDICTION AND CONFLICT RESOLUTION
+                </h2>
+                <div class="section-content">
+                    Any dispute will be resolved in accordance with the <span class="highlight">laws of the Republic of Panama</span>.
+                </div>
+            </div>
+            
+            <div class="signature-section">
+                <h3 class="signature-title">✍️ CONTRACT SIGNATURES</h3>
+                <div class="signature-boxes">
+                    <div class="signature-box">
+                        <textarea 
+                            class="signature-input" 
+                            id="clientSignature"
+                            placeholder="Client signature..."
+                        ></textarea>
+                        <div class="signature-label">
+                            For the Client<br>
+                            <span class="client-placeholder" id="clientNameSignature">[Client Name]</span>
+                        </div>
+                    </div>
+                    <div class="signature-box">
+                        <textarea 
+                            class="signature-input" 
+                            id="providerSignature"
+                            placeholder="Provider signature..."
+                        ></textarea>
+                        <div class="signature-label">For Agency Creative Hubeps</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="download-section">
+                <button class="download-btn" onclick="generatePDF()">
+                    📄 Download Signed Contract
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            © 2025 AGENCY CREATIVE HUBEPS - Professional Design and Multimedia Services
+        </div>
+    </div>
+    
+    <script>
+        function updateClientInfo() {
+            const clientName = document.getElementById('clientName').value.trim();
+            const representative = document.getElementById('representative').value.trim();
+            const clientEmail = document.getElementById('clientEmail').value.trim();
+            const clientPhone = document.getElementById('clientPhone').value.trim();
+            
+            // Update all client name placeholders
+            const clientPlaceholders = document.querySelectorAll('#clientName1, #clientName2, #clientName3, #clientName4, #clientNameSignature');
+            const representativePlaceholders = document.querySelectorAll('#representative1');
+            const emailPlaceholders = document.querySelectorAll('#clientEmail1');
+            const phonePlaceholders = document.querySelectorAll('#clientPhone1');
+            
+            clientPlaceholders.forEach(placeholder => {
+                placeholder.textContent = clientName || '[Client Name]';
+                if (clientName) {
+                    placeholder.style.background = '#333';
+                } else {
+                    placeholder.style.background = '#666';
+                }
+            });
+            
+            representativePlaceholders.forEach(placeholder => {
+                placeholder.textContent = representative || '[Representative]';
+            });
+            
+            emailPlaceholders.forEach(placeholder => {
+                placeholder.textContent = clientEmail || '[Client Email]';
+            });
+            
+            phonePlaceholders.forEach(placeholder => {
+                placeholder.textContent = clientPhone || '[Phone]';
+            });
+            
+            // Show status
+            showStatus('Information updated ✓');
+        }
+        
+        function toggleOtherInput() {
+            const checkbox = document.querySelector('input[value="other"]');
+            const input = document.getElementById('otherService');
+            
+            if (checkbox.checked) {
+                input.disabled = false;
+                input.focus();
+            } else {
+                input.disabled = true;
+                input.value = '';
+            }
+        }
+        
+        function calculatePayments() {
+            const totalAmount = parseFloat(document.getElementById('totalAmount').value) || 0;
+            const downPayment = totalAmount * 0.5;
+            const finalPayment = totalAmount * 0.5;
+            
+            document.getElementById('downPayment').value = downPayment > 0 ? `$${downPayment.toFixed(2)} USD` : '';
+            document.getElementById('finalPayment').value = finalPayment > 0 ? `$${finalPayment.toFixed(2)} USD` : '';
+            
+            if (totalAmount > 0) {
+                showStatus('Payments calculated ✓');
+            }
+        }
+        
+        function showStatus(message) {
+            const indicator = document.getElementById('statusIndicator');
+            indicator.textContent = message;
+            indicator.classList.add('show');
+            
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 2000);
+        }
+        
+        function generatePDF() {
+            const clientName = document.getElementById('clientName').value.trim();
+            const representative = document.getElementById('representative').value.trim();
+            const clientEmail = document.getElementById('clientEmail').value.trim();
+            const clientPhone = document.getElementById('clientPhone').value.trim();
+            const clientSignature = document.getElementById('clientSignature').value.trim();
+            const providerSignature = document.getElementById('providerSignature').value.trim();
+            const totalAmount = document.getElementById('totalAmount').value.trim();
+            
+            if (!clientName) {
+                alert('Please enter the client name before generating the PDF.');
+                document.getElementById('clientName').focus();
+                return;
+            }
+            
+            if (!clientSignature) {
+                alert('Please sign the contract before generating the PDF.');
+                document.getElementById('clientSignature').focus();
+                return;
+            }
+            
+            // Get selected services
+            const selectedServices = [];
+            document.querySelectorAll('.service-checkbox:checked').forEach(checkbox => {
+                if (checkbox.value === 'other') {
+                    const otherText = document.getElementById('otherService').value.trim();
+                    if (otherText) selectedServices.push(`Other: ${otherText}`);
+                } else {
+                    const serviceText = checkbox.parentElement.querySelector('span').textContent;
+                    selectedServices.push(serviceText);
+                }
+            });
+            
+            // In a real implementation, this would generate an actual PDF
+            showStatus('Contract completed! 🎉');
+            
+            // Simulate PDF generation
+            setTimeout(() => {
+                const contractData = {
+                    clientName: clientName,
+                    representative: representative,
+                    clientEmail: clientEmail,
+                    clientPhone: clientPhone,
+                    selectedServices: selectedServices,
+                    totalAmount: totalAmount,
+                    clientSignature: clientSignature,
+                    providerSignature: providerSignature,
+                    date: new Date().toLocaleDateString('en-US'),
+                };
+                
+                console.log('Contract data:', contractData);
+                alert(`Contract generated successfully!\n\nClient: ${clientName}\nServices: ${selectedServices.length} selected\nDate: ${contractData.date}\n\nIn a real implementation, the PDF would be downloaded here.`);
+            }, 1500);
+        }
+        
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.contract-section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'slideUp 0.6s ease-out';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+        
+        // Add typing effect for company name
+        window.addEventListener('load', function() {
+            const companyName = document.querySelector('.company-name');
+            const text = companyName.textContent;
+            companyName.textContent = '';
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < text.length) {
+                    companyName.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 80);
+                }
+            };
+            
+            setTimeout(typeWriter, 500);
+        });
+    </script>
+</body>
+</html>
